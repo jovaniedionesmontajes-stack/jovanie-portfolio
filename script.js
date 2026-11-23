@@ -135,7 +135,7 @@
     var body = 'Hi Jovanie,\n\nI need help with: ' + g('f-type') + '.\n\n' + g('f-msg') + '\n\nName: ' + g('f-name') + (g('f-biz') ? '\nBusiness: ' + g('f-biz') : '') + '\nReply to: ' + g('f-email');
     return { subject: 'Project inquiry: ' + g('f-type'), body: body };
   }
-  function refresh() { if (!form || !gm) return; var m = compose(); gm.href = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + EMAIL + '&su=' + encodeURIComponent(m.subject) + '&body=' + encodeURIComponent(m.body); }
+  function refresh() { if (!form || !gm) return; var m = compose(), u = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + EMAIL + '&su=' + encodeURIComponent(m.subject) + '&body=' + encodeURIComponent(m.body); gm.href = u; var g2 = $('#gmail-link'); if (g2) g2.href = u; }
   function check(id, errId, test, msg) {
     var f = field(id), e = field(errId); if (!f || !e) return true;
     var bad = !test(f.value.trim());
