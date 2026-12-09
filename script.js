@@ -5,16 +5,20 @@
   var $ = function (s, c) { return (c || doc).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || doc).querySelectorAll(s)); };
 
-  /* Contact buttons: a channel appears once its value is filled in (phone is live) */
-  var CHAT = { messenger: '', whatsapp: '', viber: '', phone: '639911285139' };
-  var chatHTML = '';
-  if (CHAT.messenger) chatHTML += '<a class="button small chat-btn" href="https://m.me/' + CHAT.messenger + '" target="_blank" rel="noopener noreferrer">Chat on Messenger</a>';
-  if (CHAT.viber) chatHTML += '<a class="button small chat-btn" href="viber://chat?number=%2B' + CHAT.viber + '">Chat on Viber</a>';
-  if (CHAT.whatsapp) chatHTML += '<a class="button small chat-btn" href="https://wa.me/' + CHAT.whatsapp + '?text=Hi%20Jovanie%2C%20I%20need%20a%20website." target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>';
-  if (CHAT.phone) chatHTML += '<a class="button small chat-btn" href="tel:+' + CHAT.phone + '">Call / text 0' + CHAT.phone.slice(2, 5) + ' ' + CHAT.phone.slice(5, 8) + ' ' + CHAT.phone.slice(8) + '</a>';
-  if (chatHTML) {
-    $$('[data-chat]').forEach(function (el) { el.innerHTML = chatHTML; el.hidden = false; });
+  /* Contact rows: a row appears once its value is filled in. messenger/telegram = username, others = digits with country code */
+  var CHAT = { messenger: 'jhong.diones123', telegram: 'jongdionesmontajes', whatsapp: '', viber: '639361917059', phone: '639911285139' };
+  var local = function (n) { return '0' + n.slice(2, 5) + ' ' + n.slice(5, 8) + ' ' + n.slice(8); };
+  var ARROW = '<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg>';
+  function row(href, icon, title, sub, ext) {
+    return '<a class="chat-row" href="' + href + '"' + (ext ? ' target="_blank" rel="noopener noreferrer"' : '') + '><span class="chat-ico"><svg class="i big" aria-hidden="true"><use href="#' + icon + '"/></svg></span><span class="chat-txt"><b>' + title + '</b><span>' + sub + '</span></span>' + ARROW + '</a>';
   }
+  var rowsHTML = '';
+  if (CHAT.messenger) rowsHTML += row('https://m.me/' + CHAT.messenger, 'i-chat', 'Messenger', 'Opens a chat with me', true);
+  if (CHAT.telegram) rowsHTML += row('https://t.me/' + CHAT.telegram, 'i-send', 'Telegram', '@' + CHAT.telegram, true);
+  if (CHAT.whatsapp) rowsHTML += row('https://wa.me/' + CHAT.whatsapp, 'i-chat', 'WhatsApp', local(CHAT.whatsapp), true);
+  if (CHAT.viber) rowsHTML += row('viber://chat?number=%2B' + CHAT.viber, 'i-viber', 'Viber', 'Number ' + local(CHAT.viber), false);
+  if (CHAT.phone) rowsHTML += row('tel:+' + CHAT.phone, 'i-phone', 'Call or text', local(CHAT.phone), false);
+  $$('[data-chat-list]').forEach(function (el) { el.innerHTML = rowsHTML; });
 
   /* Theme toggle (preference saved in localStorage) */
   var tt = $('#theme-toggle');
@@ -108,59 +112,6 @@
     });
     lb.addEventListener('close', function () { if (lastFocus) lastFocus.focus(); }); /* Escape is handled natively by <dialog> */
   } else if (main) { main.style.cursor = 'default'; main.disabled = true; }
-
-  /* Copy email */
-  var copyBtn = $('#copy-email'), status = $('#copy-status'), stT;
-  function say(msg) { if (!status) return; status.textContent = msg; clearTimeout(stT); stT = setTimeout(function () { status.textContent = ''; }, 3500); }
-  if (copyBtn) copyBtn.addEventListener('click', function () {
-    function fallback() {
-      var t = doc.createElement('textarea'); t.value = EMAIL; t.style.cssText = 'position:fixed;opacity:0'; doc.body.appendChild(t); t.select();
-      try { doc.execCommand('copy'); say('Email copied.'); } catch (e) { say('Press and hold the email to copy it.'); }
-      doc.body.removeChild(t);
-    }
-    var old = copyBtn.textContent;
-    function ok() { say('Email copied.'); copyBtn.textContent = 'Copied'; setTimeout(function () { copyBtn.textContent = old; }, 2000); }
-    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(EMAIL).then(ok, fallback); else fallback();
-  });
-
-  /* Service cards pre-select the project type */
-  var typeSel = $('#f-type');
-  $$('[data-pick]').forEach(function (a) { a.addEventListener('click', function () { if (typeSel) typeSel.value = a.dataset.pick; refresh(); }); });
-
-  /* Contact form: validation, then opens email app (no backend) */
-  var form = $('#contact-form'), gm = $('#gmail-fallback');
-  function field(id) { return $('#' + id); }
-  function compose() {
-    var g = function (id) { var f = field(id); return f ? f.value.trim() : ''; };
-    var body = 'Hi Jovanie,\n\nI need help with: ' + g('f-type') + '.\n\n' + g('f-msg') + '\n\nName: ' + g('f-name') + (g('f-biz') ? '\nBusiness: ' + g('f-biz') : '') + '\nReply to: ' + g('f-email');
-    return { subject: 'Project inquiry: ' + g('f-type'), body: body };
-  }
-  function refresh() { if (!form || !gm) return; var m = compose(), u = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + EMAIL + '&su=' + encodeURIComponent(m.subject) + '&body=' + encodeURIComponent(m.body); gm.href = u; var g2 = $('#gmail-link'); if (g2) g2.href = u; }
-  function check(id, errId, test, msg) {
-    var f = field(id), e = field(errId); if (!f || !e) return true;
-    var bad = !test(f.value.trim());
-    f.setAttribute('aria-invalid', String(bad)); e.textContent = bad ? msg : '';
-    return !bad;
-  }
-  function validate() {
-    var a = check('f-name', 'e-name', function (v) { return v.length > 1; }, 'Please enter your name.');
-    var b = check('f-email', 'e-email', function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); }, 'Please enter a valid email address.');
-    var c = check('f-msg', 'e-msg', function (v) { return v.length >= 10; }, 'Please describe your project in at least a few words.');
-    if (!a) field('f-name').focus(); else if (!b) field('f-email').focus(); else if (!c) field('f-msg').focus();
-    return a && b && c;
-  }
-  if (form) {
-    form.addEventListener('input', function (e) { refresh(); if (e.target.getAttribute && e.target.getAttribute('aria-invalid') === 'true') validate(); });
-    refresh();
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      if (!validate()) return;
-      var btn = $('#send-btn'), m = compose(), label = btn.innerHTML;
-      btn.disabled = true; btn.textContent = 'Opening your email app…';
-      window.location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(m.subject) + '&body=' + encodeURIComponent(m.body);
-      setTimeout(function () { btn.disabled = false; btn.innerHTML = label; }, 2500);
-    });
-  }
 
   var y = $('#year'); if (y) y.textContent = new Date().getFullYear();
 })();

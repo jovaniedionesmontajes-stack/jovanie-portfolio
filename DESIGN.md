@@ -10,10 +10,12 @@ Cream, forest green, mango. Editorial: serif display, plain sans body, ruled lis
 - Dark theme: `#0f1a15` ground, `#8fd1ae` accent
 
 ## Type (self-hosted in assets/fonts, no Google request)
-- Display: Fraunces (variable, roman + italic), headings and the one italic emphasis per heading
+- Display: Fraunces (variable, roman + italic), headings, one weight, no italic or colour accent inside a heading
 - Body/UI: Manrope (variable)
 
 ## Rules
+- No eyebrow labels above headings, no ALL-CAPS labels, no middle-dot strings. Sentence case everywhere.
+- No lift or scale on hover. Hover changes colour or underline only.
 - No gradients on text, borders or backgrounds. No purple, ever.
 - No decorative motion: no aurora, orbs, particles, cubes, tilt, marquees, scroll fade-ins. Allowed: hover/focus states, the lanyard badge, gallery swap, process line.
 - Icons are inline SVG from the sprite in index.html (`#i-…`). No emoji or unicode glyphs as icons.
