@@ -1,6 +1,5 @@
 (function () {
   'use strict';
-  var EMAIL = 'jovaniedionesmontajes@gmail.com';
   var doc = document, root = doc.documentElement;
   var $ = function (s, c) { return (c || doc).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || doc).querySelectorAll(s)); };
@@ -18,6 +17,10 @@
   if (CHAT.whatsapp) rowsHTML += row('https://wa.me/' + CHAT.whatsapp, 'i-chat', 'WhatsApp', local(CHAT.whatsapp), true);
   if (CHAT.viber) rowsHTML += row('viber://chat?number=%2B' + CHAT.viber, 'i-viber', 'Viber', 'Number ' + local(CHAT.viber), false);
   if (CHAT.phone) rowsHTML += row('tel:+' + CHAT.phone, 'i-phone', 'Call or text', local(CHAT.phone), false);
+  // Email is assembled here so it is not sitting in the page HTML for bots to collect.
+  var mailTo = ['jovanie', 'diones', 'montajes'].join('') + '@' + 'gmail' + '.com';
+  var mailBody = 'Hi Jovanie,\n\nMy name:\nMy business:\nWhat I need:\nMy deadline (if any):\nPhone or other contact:\n';
+  rowsHTML += row('https://mail.google.com/mail/?view=cm&fs=1&to=' + mailTo + '&su=' + encodeURIComponent('Project inquiry') + '&body=' + encodeURIComponent(mailBody), 'i-mail', 'Email', 'Opens Gmail with my address filled in', true);
   $$('[data-chat-list]').forEach(function (el) { el.innerHTML = rowsHTML; });
 
   /* Theme toggle (preference saved in localStorage) */

@@ -16,7 +16,7 @@
 <meta property="og:image" content="https://jovanie-portfolio-pink.vercel.app/assets/og-image.png">
 <link rel="preload" href="assets/fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Jovanie Montajes","jobTitle":"Website and Dashboard Builder","description":"Website and dashboard builder and internal audit staff who builds business websites, dashboards and internal web tools.","email":"jovaniedionesmontajes@gmail.com","telephone":"+639911285139","url":"https://jovanie-portfolio-pink.vercel.app/","address":{"@type":"PostalAddress","addressLocality":"Davao City","addressCountry":"PH"},"worksFor":{"@type":"Organization","name":"Trinitas Food Corporation"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Davao Oriental State University"},"knowsLanguage":["Bisaya","Tagalog","English"],"knowsAbout":["Web development","HTML","CSS","JavaScript","Responsive design","Supabase","Firebase","REST APIs","Vercel","Git","Internal audit","Root-cause analysis","Data reconciliation","Excel","Google Sheets"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Jovanie Montajes","jobTitle":"Website and Dashboard Builder","description":"Website and dashboard builder and internal audit staff who builds business websites, dashboards and internal web tools.","url":"https://jovanie-portfolio-pink.vercel.app/","address":{"@type":"PostalAddress","addressLocality":"Davao City","addressCountry":"PH"},"worksFor":{"@type":"Organization","name":"Trinitas Food Corporation"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Davao Oriental State University"},"knowsLanguage":["Bisaya","Tagalog","English"],"knowsAbout":["Web development","HTML","CSS","JavaScript","Responsive design","Supabase","Firebase","REST APIs","Vercel","Git","Internal audit","Root-cause analysis","Data reconciliation","Excel","Google Sheets"]}</script>
 <style>
 @font-face{font-family:Fraunces;src:url(assets/fonts/fraunces-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:Manrope;src:url(assets/fonts/manrope-latin-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:swap}
@@ -74,7 +74,7 @@ dl.skills dt{font-weight:800;color:var(--forest2)}dl.skills dd{margin:0}
   <a class="ghost" href="index.html">← Back to portfolio</a>
   <div class="grp">
     <a href="assets/Jovanie-Montajes-Resume.pdf" download>Download PDF</a>
-    <button type="button" class="ghost" onclick="window.print()">Print</button>
+    <button type="button" class="ghost" id="printBtn">Print</button>
   </div>
 </nav>
 
@@ -84,8 +84,9 @@ dl.skills dt{font-weight:800;color:var(--forest2)}dl.skills dd{margin:0}
     <p class="role">Website and Dashboard Builder · Internal Audit</p>
     <ul class="contact">
       <li>Davao City, Philippines</li>
-      <li><a href="mailto:jovaniedionesmontajes@gmail.com">jovaniedionesmontajes@gmail.com</a></li>
-      <li><a href="tel:+639911285139">0991 128 5139</a></li>
+      <li data-contact="email"></li>
+      <li data-contact="phone"></li>
+      <noscript><li>Turn on JavaScript to see my email and phone, or message me through the website.</li></noscript>
       <li><a href="https://jovanie-portfolio-pink.vercel.app/">jovanie-portfolio-pink.vercel.app</a></li>
     </ul>
   </header>
@@ -162,5 +163,6 @@ dl.skills dt{font-weight:800;color:var(--forest2)}dl.skills dd{margin:0}
     </section>
   </div>
 </main>
+<script src="resume.js" defer></script>
 </body>
 </html>
